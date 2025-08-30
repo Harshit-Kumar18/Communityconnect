@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Console · GreenHaven Colony</title>
+<link rel="icon" href="assets/leaf.svg">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="navbar">
+  <div class="navbar-inner container">
+    <a class="brand" href="index.html"><img alt="" src="assets/leaf.svg"/>GreenHaven Colony</a>
+    <nav class="nav"><a href="index.html" class="">Home</a>
+<a href="events.html" class="">Events</a>
+<a href="announcements.html" class="">Announcements</a>
+<a href="contacts.html" class="">Important Contacts</a>
+<a href="maintenance.html" class="">Maintenance</a>
+<a href="about.html" class="">About</a>
+<a href="admin.html" class="active">Admin</a></nav>
+  </div>
+</div>
+<div class="container">
+
+<h2>Admin Console</h2>
+<div id="auth-panel" class="card"><div class="card-body">
+  <div class="label">Enter Admin Passphrase</div>
+  <input id="admin-pass" type="password" placeholder="••••••••">
+  <div style="height:10px"></div>
+  <button class="cta" id="unlock-btn">Unlock Console</button>
+  <div class="note" style="margin-top:8px">Default passphrase: <code>green-admin</code> (change in <b>js/admin.js</b>).</div>
+</div></div>
+
+<div id="console" class="hidden">
+  <div class="tabs">
+    <button class="tab active" data-tab="events">Post Event</button>
+    <button class="tab" data-tab="announcements">Post Announcement</button>
+    <button class="tab" data-tab="maintenance">Post Maintenance</button>
+    <button class="tab" data-tab="contacts">Add Contact</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </div>
+  <div class="card"><div class="card-body">
+    <div id="tab-events">
+      <div class="row">
+        <div>
+          <div class="label">Title</div>
+          <input id="event-title">
+        </div>
+        <div>
+          <div class="label">Date</div>
+          <input id="event-date" type="date">
+        </div>
+      </div>
+      <div class="label">Description</div>
+      <textarea id="event-desc" rows="4"></textarea>
+      <div class="label">Image</div>
+      <input id="event-image" type="file" accept="image/*">
+      <div style="height:10px"></div>
+      <button class="cta" id="post-event">Post Event</button>
+    </div>
+
+    <div id="tab-announcements" class="hidden">
+      <div class="label">Title</div>
+      <input id="ann-title">
+      <div class="label">Details</div>
+      <textarea id="ann-desc" rows="4"></textarea>
+      <div class="label">Image</div>
+      <input id="ann-image" type="file" accept="image/*">
+      <div style="height:10px"></div>
+      <button class="cta" id="post-ann">Post Announcement</button>
+    </div>
+
+    <div id="tab-maintenance" class="hidden">
+      <div class="row">
+        <div>
+          <div class="label">Title</div>
+          <input id="maint-title">
+        </div>
+        <div>
+          <div class="label">Date</div>
+          <input id="maint-date" type="date">
+        </div>
+      </div>
+      <div class="label">Details</div>
+      <textarea id="maint-desc" rows="4"></textarea>
+      <div class="label">Image</div>
+      <input id="maint-image" type="file" accept="image/*">
+      <div style="height:10px"></div>
+      <button class="cta" id="post-maint">Post Maintenance</button>
+    </div>
+
+    <div id="tab-contacts" class="hidden">
+      <div class="row">
+        <div>
+          <div class="label">Name</div>
+          <input id="contact-name">
+        </div>
+        <div>
+          <div class="label">Role</div>
+          <input id="contact-role">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="label">Phone</div>
+          <input id="contact-phone">
+        </div>
+        <div>
+          <div class="label">Email</div>
+          <input id="contact-email">
+        </div>
+      </div>
+      <div class="label">Photo</div>
+      <input id="contact-image" type="file" accept="image/*">
+      <div style="height:10px"></div>
+      <button class="cta" id="add-contact">Add Contact</button>
+    </div>
+
+    <div id="tab-settings" class="hidden">
+      <div class="label">Storage Mode</div>
+      <p class="note">Default is <b>Local</b> (works instantly but only in your browser). To make it LIVE for everyone, plug in Firebase below and switch to Cloud.</p>
+      <div class="row">
+        <div>
+          <select id="storage-mode">
+            <option value="local">Local (Browser)</option>
+            <option value="cloud">Cloud (Firebase)</option>
+          </select>
+        </div>
+        <div>
+          <button class="cta" id="save-settings">Save Settings</button>
+        </div>
+      </div>
+      <hr/>
+      <div class="label">Firebase Config (Optional)</div>
+      <p class="note">Create a Firebase project → Web App → copy the config below, enable Firestore & Storage. Deploy on Vercel and your posts will be live for everyone.</p>
+      <div class="row">
+        <div><div class="label">apiKey</div><input id="fb-apiKey"></div>
+        <div><div class="label">authDomain</div><input id="fb-authDomain"></div>
+      </div>
+      <div class="row">
+        <div><div class="label">projectId</div><input id="fb-projectId"></div>
+        <div><div class="label">storageBucket</div><input id="fb-storageBucket"></div>
+      </div>
+      <div class="row">
+        <div><div class="label">messagingSenderId</div><input id="fb-messagingSenderId"></div>
+        <div><div class="label">appId</div><input id="fb-appId"></div>
+      </div>
+      <div style="height:10px"></div>
+      <button class="cta" id="save-firebase">Save Firebase Config</button>
+    </div>
+
+  </div></div>
+</div>
+
+<script src="js/firebase.js"></script>
+<script src="js/admin.js"></script>
+
+</div>
+<div class="container footer">
+  <div class="note">© 2025 GreenHaven Colony · Built with ♥ · Tip: You can deploy this folder on Vercel.</div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
